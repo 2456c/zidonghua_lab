@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}统计分析 - 个人记账管理系统{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-graph-up"></i> 统计分析</h2>
+
+<!-- 汇总 -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card text-bg-success shadow-sm"><div class="card-body text-center">
+        <h6>总收入</h6><h3>¥{{ summary.total_income }}</h3><small>{{ summary.income_count }} 笔</small>
+    </div></div></div>
+    <div class="col-md-3"><div class="card text-bg-danger shadow-sm"><div class="card-body text-center">
+        <h6>总支出</h6><h3>¥{{ summary.total_expense }}</h3><small>{{ summary.expense_count }} 笔</small>
+    </div></div></div>
+    <div class="col-md-3"><div class="card text-bg-{{ 'success' if summary.balance >= 0 else 'danger' }} shadow-sm"><div class="card-body text-center">
+        <h6>结余</h6><h3>¥{{ summary.balance }}</h3>
+    </div></div></div>
+    <div class="col-md-3"><div class="card text-bg-primary shadow-sm"><div class="card-body text-center">
+        <h6>总记录数</h6><h3>{{ summary.total_count }}</h3>
+    </div></div></div>
+</div>
+
+<!-- 图表 -->
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header"><h5>收入分类占比</h5></div>
+            <div class="card-body"><div id="incomePie" style="height:320px;"></div></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header"><h5>支出分类占比</h5></div>
+            <div class="card-body"><div id="expensePie" style="height:320px;"></div></div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header"><h5>近 7 日收支趋势</h5></div>
+            <div class="card-body"><div id="trendBar" style="height:350px;"></div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    // 收入饼图
+    var incChart = echarts.init(document.getElementById('incomePie'));
+    incChart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: ¥{c} ({d}%)' },
+        series: [{
+            type: 'pie', radius: ['40%','70%'], center: ['50%','55%'],
+            label: { formatter: '{b}\n{d}%' },
+            data: [{% for i in range(income_labels|length) %}
+                { value: {{ income_values[i] }}, name: '{{ income_labels[i] }}' }{% if not loop.last %},{% endif %}{% endfor %}
+            ]
+        }]
+    });
+
+    // 支出饼图
+    var expChart = echarts.init(document.getElementById('expensePie'));
+    expChart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: ¥{c} ({d}%)' },
+        series: [{
+            type: 'pie', radius: ['40%','70%'], center: ['50%','55%'],
+            label: { formatter: '{b}\n{d}%' },
+            data: [{% for i in range(expense_labels|length) %}
+                { value: {{ expense_values[i] }}, name: '{{ expense_labels[i] }}' }{% if not loop.last %},{% endif %}{% endfor %}
+            ]
+        }]
+    });
+
+    // 趋势柱状图
+    var trendChart = echarts.init(document.getElementById('trendBar'));
+    trendChart.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { data: ['收入','支出'], bottom: 0 },
+        grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+        xAxis: { type: 'category', data: {{ daily_labels|tojson }} },
+        yAxis: { type: 'value', axisLabel: { formatter: '¥{value}' } },
+        series: [
+            { name: '收入', type: 'bar', data: {{ daily_income|tojson }}, itemStyle: { color: '#28a745' } },
+            { name: '支出', type: 'bar', data: {{ daily_expense|tojson }}, itemStyle: { color: '#dc3545' } }
+        ]
+    });
+
+    window.addEventListener('resize', function() {
+        incChart.resize(); expChart.resize(); trendChart.resize();
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+# Flask 核心
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+Flask-Login>=0.6,<1.0
+
+# 密码哈希（Flask 已依赖，显式声明）
+Werkzeug>=3.0
+
+# MySQL 驱动（生产环境使用，开发环境可选）
+PyMySQL>=1.1
+
+# 测试
+pytest>=8.0

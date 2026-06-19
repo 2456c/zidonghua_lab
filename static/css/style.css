@@ -1,0 +1,54 @@
+/* 个人记账管理系统 - 自定义样式 */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f7fa;
+}
+
+main { flex: 1; }
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* 统计卡片动画 */
+.card.text-bg-success,
+.card.text-bg-danger,
+.card.text-bg-primary,
+.card.text-bg-warning,
+.card.text-bg-info {
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card.text-bg-success:hover,
+.card.text-bg-danger:hover,
+.card.text-bg-primary:hover,
+.card.text-bg-warning:hover,
+.card.text-bg-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* 表格 */
+.table th { white-space: nowrap; font-size: 0.9rem; }
+.table td { vertical-align: middle; }
+
+/* 圆角卡片 */
+.card.shadow { border: none; border-radius: 12px; }
+.card.shadow-sm { border: none; border-radius: 8px; }
+
+/* 页脚 */
+footer {
+    border-top: 1px solid #dee2e6;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .navbar .d-flex.align-items-center { margin-top: 0.5rem; }
+    h2 { font-size: 1.4rem; }
+    .card h3 { font-size: 1.3rem; }
+}

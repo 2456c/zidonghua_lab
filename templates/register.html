@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}注册 - 个人记账管理系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">
+                    <i class="bi bi-person-plus text-success"></i> 用户注册
+                </h3>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">用户名（3~20位）</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" id="username"
+                                   name="username" required autofocus
+                                   placeholder="3~20位字符" minlength="3" maxlength="20">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">密码（6~20位）</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="password"
+                                   name="password" required
+                                   placeholder="6~20位密码" minlength="6" maxlength="20">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm" class="form-label">确认密码</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control" id="confirm"
+                                   name="confirm" required
+                                   placeholder="请再次输入密码" minlength="6" maxlength="20">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-check-circle"></i> 注册
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <span class="text-muted">已有账号？</span>
+                    <a href="{{ url_for('auth.login') }}">立即登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
